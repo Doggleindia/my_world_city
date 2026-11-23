@@ -19,10 +19,11 @@ const trust = [
   { icon: '/hero-icons/support.svg', lines: ['End-to-End', 'Support'] },
 ]
 
+// `short` is the label on phones, where the two-up pills leave room for one big word
 const actions = [
-  { label: 'Buy Property', icon: '/hero-icons/buy.svg', href: '/find-property' },
+  { label: 'Buy Property', short: 'Buy', icon: '/hero-icons/buy.svg', href: '/find-property' },
   { label: 'Build', icon: '/hero-icons/build.svg', href: '/develop' },
-  { label: 'Operate & Manage', icon: '/hero-icons/manage.svg', href: '/services', small: true },
+  { label: 'Operate & Manage', short: 'Operate', icon: '/hero-icons/manage.svg', href: '/services' },
   { label: 'Invest', icon: '/hero-icons/invest.svg', href: '/find-property?category=Commercial' },
 ]
 
@@ -92,18 +93,25 @@ export default function Hero() {
               <Link
                 key={a.label}
                 href={a.href}
-                className="group flex h-[36.4px] items-center gap-[9px] rounded-full bg-[#fbf2eb] pl-[11.4px] pr-[9.6px] shadow-[0_8px_20px_-12px_rgba(8,26,51,0.6)] transition hover:bg-white sm:h-12 sm:gap-3 sm:pl-4 sm:pr-4"
+                className="group flex h-10 items-center gap-2 xs:gap-[9px] rounded-full bg-[#fbf2eb] pl-[11.4px] pr-[9.6px] shadow-[0_8px_20px_-12px_rgba(8,26,51,0.6)] transition hover:bg-white sm:h-12 sm:gap-3 sm:pl-4 sm:pr-4"
               >
                 <img src={a.icon} alt="" width={18} height={18} className="h-[18.2px] w-[18.2px] shrink-0 sm:h-6 sm:w-6" />
-                <span className={`min-w-0 flex-1 whitespace-nowrap font-bold tracking-[-0.01em] text-[#191919] ${a.small ? 'text-[8.6px] xs:text-[9.3px]' : 'text-[10px]'} sm:text-[14px]`}>
-                  {a.label}
+                <span className="min-w-0 flex-1 whitespace-nowrap text-[length:clamp(13.5px,4.3vw,17px)] font-bold tracking-[-0.01em] text-[#191919] sm:text-[14px]">
+                  {a.short ? (
+                    <>
+                      <span className="sm:hidden">{a.short}</span>
+                      <span className="hidden sm:inline">{a.label}</span>
+                    </>
+                  ) : (
+                    a.label
+                  )}
                 </span>
                 <img
                   src="/hero-icons/arrow-right.svg"
                   alt=""
                   width={12.5}
                   height={10.2}
-                  className="h-[10.2px] w-[12.5px] shrink-0 transition-transform group-hover:translate-x-0.5 sm:h-3 sm:w-[15px]"
+                  className="h-3 w-[15px] shrink-0 transition-transform group-hover:translate-x-0.5"
                 />
               </Link>
             ))}

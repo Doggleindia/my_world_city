@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAssistant } from './AssistantProvider'
 
 // Floating Help Desk launcher in the lower-right of the home page: a round
-// button carrying the help-desk agent's photo, a red "1" badge, and a greeting
+// button carrying the help-desk agent's picture, a red "1" badge, and a greeting
 // bubble ("Hello 👋 can connect for solution") that slides in a moment after the
 // page loads. Both open the chat as a floating panel right where the visitor
 // is, on every page; once opened, the badge and greeting stay away for the
@@ -78,7 +78,7 @@ export default function AssistantLauncher() {
 
         {/* the help-desk agent */}
         <img
-          src="/helpdesk-agent.jpg"
+          src="/helpdesk-namaste.webp"
           alt=""
           aria-hidden="true"
           className="relative h-full w-full rounded-full object-cover ring-2 ring-white"

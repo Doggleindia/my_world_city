@@ -268,24 +268,9 @@ export default async function PropertyDetailPage({ params }) {
             </section>
           </div>
 
-          {/* ---------- enquire rail ---------- */}
-          <aside className="min-w-0">
-            <div className="border border-slate-200 bg-white p-7 shadow-[0_2px_16px_-10px_rgba(8,26,51,0.25)] lg:sticky lg:top-24">
-              <h2 className="text-[26px] text-navy-900">Enquire about this property</h2>
-
-              <div className="mt-7 space-y-7">
-                {p.contacts.map((c, i) => <Contact key={i} c={c} />)}
-              </div>
-
-              <ContactButton
-                topic={`Property — ${p.title}`}
-                title="Enquire"
-                subtitle="Leave your number and our team will call you back."
-                className="mt-8 block w-full bg-brand-800 py-3.5 text-center text-[16px] font-bold text-white transition hover:bg-navy-700"
-              >
-                Enquire
-              </ContactButton>
-            </div>
+          {/* ---------- enquire rail (phones show it further down, above "Contact us") ---------- */}
+          <aside className="hidden min-w-0 sm:block">
+            <EnquireCard p={p} className="lg:sticky lg:top-24" />
           </aside>
         </div>
       </div>
@@ -327,6 +312,11 @@ export default async function PropertyDetailPage({ params }) {
         </div>
       </section>
 
+      {/* ---------- enquire card, phones only ---------- */}
+      <section className="px-4 pb-8 sm:hidden">
+        <EnquireCard p={p} />
+      </section>
+
       {/* ---------- contact + enquiry form ---------- */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
         <div className="grid gap-10 border border-slate-200 bg-white px-6 py-10 shadow-[0_2px_16px_-10px_rgba(8,26,51,0.25)] sm:px-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
@@ -348,6 +338,28 @@ export default async function PropertyDetailPage({ params }) {
       <OwnershipSteps steps={ownershipSteps} experts={experts} />
       <SiteFooter />
     </main>
+  )
+}
+
+// The listing's contact plus the Enquire button.
+function EnquireCard({ p, className = '' }) {
+  return (
+    <div className={`border border-slate-200 bg-white p-7 shadow-[0_2px_16px_-10px_rgba(8,26,51,0.25)] ${className}`}>
+      <h2 className="text-[26px] text-navy-900">Enquire about this property</h2>
+
+      <div className="mt-7 space-y-7">
+        {p.contacts.map((c, i) => <Contact key={i} c={c} />)}
+      </div>
+
+      <ContactButton
+        topic={`Property — ${p.title}`}
+        title="Enquire"
+        subtitle="Leave your number and our team will call you back."
+        className="mt-8 block w-full bg-brand-800 py-3.5 text-center text-[16px] font-bold text-white transition hover:bg-navy-700"
+      >
+        Enquire
+      </ContactButton>
+    </div>
   )
 }
 
