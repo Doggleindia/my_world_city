@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { Loader2, SearchX, SlidersHorizontal } from 'lucide-react'
+import { ChevronDown, Loader2, SearchX, SlidersHorizontal } from 'lucide-react'
 import FilterChipsBar from './FilterChipsBar'
 import FilterSidebar from './FilterSidebar'
 import PropertyCard from './PropertyCard'
-import CategoryChips from '@/components/CategoryChips'
+import CategoryChips, { META } from '@/components/CategoryChips'
+import PropertySlider from './PropertySlider'
 
 const CATEGORIES = ['All', 'Residential', 'Commercial', 'Industrial', 'Farm & Agri']
 
@@ -52,6 +53,13 @@ export default function FindProperty() {
     load()
   }, [load])
 
+  // filters set in the panel (not the category), shown as a badge on the Filters button
+  const filterCount =
+    Object.values(filters).filter((v) => v !== undefined && v !== '' && v !== false).length + (sort !== 'recent' ? 1 : 0)
+
+  // icon + colour for the phone category dropdown
+  const [CatIcon, catColor] = META[cat] || META.All
+
   const activeChips = [
     cat !== 'All' && cat,
     filters.locality,
@@ -63,24 +71,78 @@ export default function FindProperty() {
     <>
       <FilterChipsBar initial={activeChips} sort={sort} onSort={setSort} />
 
-      <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6">
+      {/* ---------- phones: heading, then the category dropdown and Filters side by side ---------- */}
+      <div className="border-b border-slate-200 bg-white px-4 pb-5 pt-5 sm:hidden">
+        <h1 className="truncate text-[22px] font-bold leading-tight text-navy-900">
+          {activeChips.length ? `Showing ${activeChips.join(' · ')}` : 'Showing all properties'}
+        </h1>
+        <div className="mt-4 flex gap-3">
+          {/* category, with the category's own icon and colour */}
+          <div className="relative min-w-0 flex-1" style={{ '--c': catColor }}>
+            <span className="pointer-events-none absolute left-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--c)_13%,white)] text-[color:var(--c)]">
+              <CatIcon className="h-[18px] w-[18px]" strokeWidth={2.25} />
+            </span>
+            <select
+              value={cat}
+              onChange={(e) => setCat(e.target.value)}
+              aria-label="Property category"
+              className="h-12 w-full appearance-none truncate rounded-xl border border-slate-300 bg-white pl-12 pr-10 text-[15px] font-semibold text-navy-900 transition focus:border-brand focus:outline-none"
+            >
+              {CATEGORIES.map((c) => (
+                <option key={c} value={c}>{c === 'All' ? 'All properties' : c}</option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-500" />
+          </div>
+
+          {/* Filters (sorting lives inside the panel on phones) */}
+          <button
+            type="button"
+            onClick={() => setShowFilters((v) => !v)}
+            aria-expanded={showFilters}
+            className={`relative inline-flex h-12 shrink-0 items-center gap-2 rounded-xl border px-4 text-[15px] font-medium transition ${
+              showFilters ? 'border-navy-900 bg-navy-900 text-white' : 'border-slate-300 bg-white text-navy-900'
+            }`}
+          >
+            <SlidersHorizontal className="h-[18px] w-[18px]" /> Filters
+            {filterCount > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand-800 px-1.5 text-[11px] font-bold text-white ring-2 ring-white">
+                {filterCount}
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7">
         <button
           onClick={() => setShowFilters((v) => !v)}
-          className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-[14px] font-semibold text-navy-800 transition hover:border-slate-400 lg:hidden"
+          aria-expanded={showFilters}
+          className={`mb-4 hidden items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-semibold transition sm:inline-flex lg:hidden ${
+            showFilters
+              ? 'bg-navy-900 text-white'
+              : 'border border-slate-300 bg-white text-navy-800 shadow-[0_2px_10px_-4px_rgba(8,26,51,0.25)] hover:border-slate-400'
+          }`}
         >
           <SlidersHorizontal className="h-4 w-4" /> {showFilters ? 'Hide filters' : 'Filters'}
+          {!showFilters && filterCount > 0 && (
+            <span className="grid h-5 min-w-5 place-items-center rounded-full bg-brand-800 px-1.5 text-[11px] font-bold text-white">
+              {filterCount}
+            </span>
+          )}
         </button>
 
         <div className="flex flex-col gap-7 lg:flex-row">
           <aside className={`${showFilters ? 'block' : 'hidden'} lg:block lg:w-[280px] lg:shrink-0`}>
-            <FilterSidebar onApply={(f) => { setFilters(f); setShowFilters(false) }} />
+            <FilterSidebar sort={sort} onSort={setSort} onApply={(f) => { setFilters(f); setShowFilters(false) }} />
           </aside>
 
           <div className="min-w-0 flex-1">
-            {/* Category tabs */}
-            <CategoryChips items={CATEGORIES} value={cat} onChange={setCat} className="mb-5" />
+            {/* Category tabs (tablet and up; phones pick the category from the dropdown at the top) */}
+            <CategoryChips items={CATEGORIES} value={cat} onChange={setCat} className="mb-5 hidden sm:flex" />
 
-            <div className="mb-5 flex items-center justify-between">
+            {/* on phones the slider shows its own count */}
+            <div className={`mb-5 items-center justify-between ${!loading && !error && items.length > 0 ? 'hidden sm:flex' : 'flex'}`}>
               <h2 className="text-[15px] font-semibold text-navy-800">
                 {loading ? 'Loading…' : `${total} ${total === 1 ? 'property' : 'properties'} found`}
               </h2>
@@ -103,11 +165,18 @@ export default function FindProperty() {
                 </p>
               </div>
             ) : (
-              <div className="-mx-4 grid grid-cols-1 gap-6 sm:mx-0 sm:grid-cols-2 xl:grid-cols-3">
-                {items.map((p) => (
-                  <PropertyCard key={p.id} {...p} flush className="w-full" />
-                ))}
-              </div>
+              <>
+                {/* phones: swipe through one card at a time */}
+                <div className="sm:hidden">
+                  <PropertySlider items={items} total={total} />
+                </div>
+                {/* tablet and up: the grid */}
+                <div className="hidden gap-6 sm:grid sm:grid-cols-2 xl:grid-cols-3">
+                  {items.map((p) => (
+                    <PropertyCard key={p.id} {...p} className="w-full" />
+                  ))}
+                </div>
+              </>
             )}
           </div>
         </div>

@@ -100,10 +100,11 @@ export default function PropertyCard({
           )}
         </p>
 
-        {/* mt-auto keeps every card's button on the same baseline */}
+        {/* the spacer keeps every card's button on the same baseline */}
+        <span aria-hidden="true" className="block min-h-5 flex-1" />
         <Link
           href={href}
-          className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-brand-800 py-2.5 text-[14px] font-bold text-white transition hover:bg-navy-700"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-800 py-2.5 text-[14px] font-bold text-white transition hover:bg-navy-700"
         >
           Read more <ArrowRight className="h-4 w-4" />
         </Link>

@@ -2,7 +2,7 @@
 
 import { ChevronDown } from 'lucide-react'
 
-const SORTS = {
+export const SORTS = {
   recent: 'Newest',
   price_asc: 'Price: low to high',
   price_desc: 'Price: high to low',
@@ -11,7 +11,8 @@ const SORTS = {
 
 export default function FilterChipsBar({ initial = [], sort = 'recent', onSort }) {
   return (
-    <div className="border-b border-slate-200 bg-white">
+    // phones get their own header in FindProperty; this bar is for tablet and up
+    <div className="hidden border-b border-slate-200 bg-white sm:block">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2.5 px-4 py-3 sm:px-6">
         {initial.length === 0 ? (
           <span className="text-[12.5px] text-slate-400">Showing all properties</span>

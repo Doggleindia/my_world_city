@@ -135,16 +135,18 @@ export default function DevelopTimeline() {
                       onClick={() => setOpen(isOpen ? null : s.n)}
                       aria-expanded={isOpen}
                       aria-controls={`develop-step-${s.n}`}
-                      className="flex w-full items-center justify-between gap-4 px-6 py-6 text-left sm:px-8 sm:py-7"
+                      className="relative flex w-full items-center justify-between gap-4 px-6 py-6 text-left sm:px-8 sm:py-7"
                     >
                       <span className="min-w-0">
-                        <span className="block text-[21px] font-bold leading-snug text-navy-900 sm:text-[26px]">
+                        {/* on phones the arrow sits in the top corner, so the title leaves room for it
+                            and the description below runs the full width of the card */}
+                        <span className="block pr-12 text-[21px] font-bold leading-snug text-navy-900 sm:pr-0 sm:text-[26px]">
                           Step {String(s.n).padStart(2, '0')}: {s.title}
                         </span>
                         <span className="mt-2 block text-[15.5px] leading-relaxed text-slate-600 sm:text-[17px]">{s.desc}</span>
                       </span>
                       <span
-                        className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition duration-300 ${
+                        className={`absolute right-4 top-5 grid h-9 w-9 shrink-0 place-items-center rounded-full transition duration-300 sm:static sm:h-11 sm:w-11 ${
                           isOpen ? 'rotate-180 bg-brand text-white' : 'bg-slate-100 text-slate-500'
                         }`}
                       >

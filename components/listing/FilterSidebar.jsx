@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { MapPin, ChevronDown, Check } from 'lucide-react'
 
 const localities = ['Sitapura', 'RIICO', 'Jagatpura', 'Mansarovar', 'C-Scheme']
@@ -11,6 +11,13 @@ const listingTypes = [
   { label: 'Rent', value: 'rent' },
 ]
 const bedroomOptions = ['1 BHK', '2 BHK', '3 BHK', '4+ BHK']
+// sort choices shown inside the panel on phones (same values as the sort bar)
+const sortOptions = [
+  { label: 'Newest', value: 'recent' },
+  { label: 'Most viewed', value: 'popular' },
+  { label: 'Lowest price', value: 'price_asc' },
+  { label: 'Highest price', value: 'price_desc' },
+]
 const timelines = ['Immediately', '1-3 month', '3-6 month', 'Not Sure']
 
 function SectionLabel({ children }) {
@@ -77,7 +84,12 @@ const BUDGET_BOUNDS = {
   '1.5Cr+': [15_000_000, undefined],
 }
 
-export default function FilterSidebar({ onApply }) {
+// `sort` / `onSort`: on phones the panel also holds the sort order, applied
+// together with the filters when "Apply Filters" is pressed.
+export default function FilterSidebar({ onApply, sort = 'recent', onSort }) {
+  const [sortDraft, setSortDraft] = useState(sort)
+  // follow the sort bar (tablet and up) so Apply never undoes a sort picked there
+  useEffect(() => setSortDraft(sort), [sort])
   const [checked, setChecked] = useState([])
   const [locText, setLocText] = useState('')
   const [ptype, setPtype] = useState('')
@@ -92,6 +104,7 @@ export default function FilterSidebar({ onApply }) {
     setChecked((prev) => (prev.includes(l) ? prev.filter((x) => x !== l) : [...prev, l]))
 
   const apply = () => {
+    if (onSort && sortDraft !== sort) onSort(sortDraft)
     const [minPrice, maxPrice] = BUDGET_BOUNDS[budget] || []
     onApply?.({
       category: ptype || undefined,
@@ -118,6 +131,8 @@ export default function FilterSidebar({ onApply }) {
     setVerified(false)
     setRera(false)
     setBudget(budgetRanges[0])
+    setSortDraft('recent')
+    if (onSort && sort !== 'recent') onSort('recent')
     onApply?.({})
   }
 
@@ -133,6 +148,14 @@ export default function FilterSidebar({ onApply }) {
           Clear all
         </button>
       </div>
+
+      {/* Sort by — phones only */}
+      {onSort && (
+        <div className="mt-6 sm:hidden">
+          <SectionLabel>Sort by</SectionLabel>
+          <ChipGroup options={sortOptions} value={sortDraft} onChange={(v) => setSortDraft(v || 'recent')} />
+        </div>
+      )}
 
       {/* Listing type */}
       <div className="mt-6">

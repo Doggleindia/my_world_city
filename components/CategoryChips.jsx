@@ -8,7 +8,7 @@ import {
 // One look for every category filter row on the site: each chip carries its
 // own colour and icon, outlined when idle and filled when selected, so the
 // row reads as a set of distinct choices rather than a line of grey pills.
-const META = {
+export const META = {
   All: [LayoutGrid, '#0b2547'],
   // property categories — the same palette as the icons under the hero
   Residential: [Home, '#17838c'],
