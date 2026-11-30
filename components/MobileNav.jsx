@@ -46,7 +46,8 @@ export default function MobileNav({ links }) {
             className="absolute inset-0 bg-navy-900/40 backdrop-blur-sm"
             onClick={close}
           />
-          <div className="absolute right-0 top-0 flex h-full w-72 max-w-[85%] flex-col bg-white shadow-2xl">
+          {/* scrolls on short screens (landscape phones) so the bottom buttons are never cut off */}
+          <div className="absolute right-0 top-0 flex h-full w-72 max-w-[85%] flex-col overflow-y-auto overscroll-contain bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
               <Link href="/" onClick={close} aria-label="My World City — home" className="flex items-center">
                 <Image src="/logo.png" alt="My World City" width={112} height={44} className="h-9 w-auto" />

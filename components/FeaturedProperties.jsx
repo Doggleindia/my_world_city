@@ -51,12 +51,13 @@ export default async function FeaturedProperties() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
         {/* heading and "View all" share one line on every screen size */}
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-[clamp(32px,4.6vw,58px)] font-bold leading-[1.1] text-[#0A0A0A]">
+          <h2 className="min-w-0 text-[clamp(28px,8.6vw,58px)] font-bold leading-[1.1] text-[#0A0A0A] sm:text-[clamp(32px,4.6vw,58px)]">
             Properties
           </h2>
+          {/* a little tighter on the narrowest phones so it stays on screen */}
           <Link
             href="/find-property"
-            className="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-7 py-2.5 text-[17px] font-semibold text-brand-800 transition hover:border-brand-800 hover:bg-brand-800 hover:text-white sm:px-8 sm:py-3 sm:text-[20px]"
+            className="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-5 py-2.5 text-[15px] font-semibold xs:px-7 xs:text-[17px] text-brand-800 transition hover:border-brand-800 hover:bg-brand-800 hover:text-white sm:px-8 sm:py-3 sm:text-[20px]"
           >
             View all
           </Link>

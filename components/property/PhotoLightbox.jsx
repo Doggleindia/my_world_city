@@ -60,7 +60,7 @@ export default function PhotoLightbox({ images = [], count, trigger }) {
         typeof document !== 'undefined' &&
         createPortal(
           <div className="fixed inset-0 z-[120] flex flex-col bg-black/95" onClick={() => setOpen(false)}>
-            <div className="flex items-center justify-between px-5 py-4 text-white">
+            <div className="flex shrink-0 items-center justify-between px-5 py-4 text-white">
               <span className="text-[14px] font-semibold">
                 {idx + 1} / {photos.length}
               </span>
@@ -69,17 +69,19 @@ export default function PhotoLightbox({ images = [], count, trigger }) {
               </button>
             </div>
 
-            <div className="relative flex flex-1 items-center justify-center px-4 pb-6" onClick={(e) => e.stopPropagation()}>
-              <button onClick={prev} aria-label="Previous" className="absolute left-3 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
+            {/* the photo takes whatever height is left between the top bar and the
+                thumbnails, so nothing is pushed off the bottom on short screens */}
+            <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4 sm:pb-6" onClick={(e) => e.stopPropagation()}>
+              <button onClick={prev} aria-label="Previous" className="absolute left-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
                 <ChevronLeft className="h-6 w-6" />
               </button>
-              <img src={photos[idx]} alt={`Photo ${idx + 1}`} className="max-h-[78vh] max-w-[90vw] rounded-xl object-contain" />
-              <button onClick={next} aria-label="Next" className="absolute right-3 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
+              <img src={photos[idx]} alt={`Photo ${idx + 1}`} className="h-full w-full object-contain" />
+              <button onClick={next} aria-label="Next" className="absolute right-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
                 <ChevronRight className="h-6 w-6" />
               </button>
             </div>
 
-            <div className="flex gap-2 overflow-x-auto px-5 pb-5" onClick={(e) => e.stopPropagation()}>
+            <div className="flex shrink-0 gap-2 overflow-x-auto px-5 pb-5" onClick={(e) => e.stopPropagation()}>
               {photos.map((p, i) => (
                 <button
                   key={i}

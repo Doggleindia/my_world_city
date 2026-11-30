@@ -47,7 +47,7 @@ export default function HeroTabs() {
           id="find-solution-panel"
           role="region"
           aria-label="My World City Help Desk"
-          className="mwc-assistant mx-auto mt-5 h-[680px] max-h-[calc(100vh-170px)] min-h-[440px] w-full max-w-3xl"
+          className="mwc-assistant mx-auto mt-5 h-[680px] max-h-[calc(100dvh-90px)] min-h-[min(340px,calc(100dvh-20px))] w-full max-w-3xl sm:max-h-[calc(100dvh-170px)]"
         >
           <AssistantPanel key={session} onClose={closeAssistant} />
         </div>
