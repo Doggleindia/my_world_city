@@ -193,9 +193,22 @@ export default function AssistantPanel({ onClose }) {
     [say],
   )
 
+  // A quiet wait that is cancelled with the other timers (reset / close).
+  const pause = useCallback((ms) => new Promise((resolve) => {
+    timers.current.push(setTimeout(resolve, ms))
+  }), [])
+
+  // The first question lands 5s after the welcome: a quiet pause, then the
+  // usual short "typing…" (620ms) so the total gap is 5 seconds.
+  const SECOND_MESSAGE_GAP = 5000 - 620
+
   const welcome = useCallback(
-    () => say({ text: `${greeting()}! I’m your My World City guide — tell me what you need and I’ll find it.` }, 400),
-    [say],
+    async () => {
+      await say({ text: `${greeting()}! I’m your My World City guide — tell me what you need and I’ll find it.` }, 400)
+      await pause(SECOND_MESSAGE_GAP)
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [say, pause],
   )
 
   // first run

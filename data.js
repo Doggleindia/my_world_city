@@ -1008,6 +1008,7 @@ export const developFeatures = [
 export const developSteps = [
   {
     n: 1, title: 'Land & Legal', ring: 'bg-green-600', color: '#16a34a',
+    who: 'Lawyers & surveyors', time: '2–4 weeks',
     img: img('1500382017468-9049fed747ef', 1000),
     desc: 'Securing the foundation. We verify land titles, conduct topographical surveys, and handle government liaisons.',
     faqs: [
@@ -1019,6 +1020,7 @@ export const developSteps = [
   },
   {
     n: 2, title: 'Design & Planning', ring: 'bg-blue-600', color: '#2563eb',
+    who: 'Architects', time: '4–8 weeks',
     img: img('1497366811353-6870744d04b2', 1000),
     desc: "Visualizing perfection. Our architects and structural engineers work to blend Jaipur's heritage with modern luxury.",
     faqs: [
@@ -1030,6 +1032,7 @@ export const developSteps = [
   },
   {
     n: 3, title: 'Approvals & Permits', ring: 'bg-red-600', color: '#dc2626',
+    who: 'Liaison team', time: '6–12 weeks',
     img: img('1451187580459-43490279c0fa', 1000),
     desc: 'Navigating bureaucracy with ease. We secure all municipal clearances, utility connections, and environment permits.',
     faqs: [
@@ -1041,6 +1044,7 @@ export const developSteps = [
   },
   {
     n: 4, title: 'Construction', ring: 'bg-amber-500', color: '#f59e0b',
+    who: 'Contractors', time: '6–18 months',
     img: img('1581094794329-c8112a89af12', 1000),
     desc: 'The transformation begins. Civil contractors and project managers ensure quality control and timeline adherence at every stage.',
     faqs: [
@@ -1052,6 +1056,7 @@ export const developSteps = [
   },
   {
     n: 5, title: 'Utilities & Systems', ring: 'bg-pink-500', color: '#ec4899',
+    who: 'MEP & solar team', time: '3–6 weeks',
     img: img('1518780664697-55e3ad937233', 1000),
     desc: 'Powering your future. Integration of smart electrical grids, premium plumbing, and sustainable solar solutions.',
     faqs: [
@@ -1063,6 +1068,7 @@ export const developSteps = [
   },
   {
     n: 6, title: 'Finishing & Handover', ring: 'bg-navy-800', color: '#0b2547',
+    who: 'Interior & Vastu', time: '4–8 weeks',
     img: img('1586023492125-27b2c045efd7', 1000),
     desc: 'The final flourish. Interior designers and Vastu consultants ensure your space is harmonious, beautiful, and ready for you.',
     faqs: [

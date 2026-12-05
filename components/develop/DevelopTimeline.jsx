@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Clock, UserCheck } from 'lucide-react'
 import StepAccordion from './StepAccordion'
 import { developSteps } from '@/data'
 
@@ -100,34 +100,39 @@ export default function DevelopTimeline() {
               const isReached = i < reached
               const isCurrent = i === reached - 1
               return (
-                <div key={s.n} className="relative grid grid-cols-[48px_1fr] gap-x-4 sm:grid-cols-[56px_1fr] sm:gap-x-7">
+                <div key={s.n} className="relative grid grid-cols-[48px_1fr] gap-x-3 sm:grid-cols-[56px_1fr] sm:gap-x-7">
                   {/* number badge, coloured per step */}
                   <button
                     type="button"
                     onClick={() => setOpen(isOpen ? null : s.n)}
                     aria-label={`${isOpen ? 'Collapse' : 'Expand'} step ${s.n}: ${s.title}`}
                     ref={(el) => { badgeRefs.current[i] = el }}
-                    className={`relative z-10 mt-4 grid h-12 w-12 place-items-center rounded-full text-[18px] font-bold ring-4 ring-indigo-50 transition-all duration-500 sm:h-14 sm:w-14 sm:text-[21px] ${
-                      isReached ? 'text-white' : 'bg-white text-slate-400'
+                    className={`relative z-10 mt-6 grid h-12 w-12 place-items-center rounded-full text-[18px] font-bold transition-all duration-500 sm:mt-7 sm:h-14 sm:w-14 sm:text-[21px] ${
+                      isReached ? 'text-white' : 'bg-white text-slate-400 ring-[6px] ring-slate-200/70'
                     } ${isOpen || isCurrent ? 'scale-110' : ''}`}
                     style={
                       isReached
-                        ? { background: s.color, boxShadow: `0 0 0 4px #eef2ff, 0 0 20px 4px ${s.color}66` }
+                        ? { background: s.color, boxShadow: `0 0 0 6px color-mix(in srgb, ${s.color} 22%, #eef2ff), 0 8px 22px -4px ${s.color}88` }
                         : undefined
                     }
                   >
                     {s.n}
                   </button>
 
+                  {/* the card: a thick coloured edge on the left, the arrow in a small
+                      square box in the top corner, and two tags under the summary */}
                   <div
-                    className={`min-w-0 overflow-hidden rounded-3xl border bg-white transition-all duration-700 ease-out ${
+                    className={`min-w-0 overflow-hidden rounded-2xl border border-l-[5px] border-slate-200 bg-white transition-all duration-700 ease-out sm:rounded-3xl sm:border-l-[6px] ${
                       isCurrent || isOpen
-                        ? '-translate-y-1.5 border-transparent opacity-100'
+                        ? '-translate-y-1.5 opacity-100'
                         : isReached
-                          ? 'translate-y-0 border-slate-200/80 opacity-100 shadow-card hover:border-brand/30'
-                          : 'translate-y-6 border-slate-200/80 opacity-60 shadow-sm'
+                          ? 'translate-y-0 opacity-100 shadow-card'
+                          : 'translate-y-6 opacity-60 shadow-sm'
                     }`}
-                    style={isCurrent || isOpen ? { boxShadow: `0 24px 50px -20px rgba(8,26,51,0.45), 0 0 0 2px ${s.color}55` } : undefined}
+                    style={{
+                      borderLeftColor: s.color,
+                      ...(isCurrent || isOpen ? { boxShadow: `0 24px 50px -22px rgba(8,26,51,0.45), 0 0 0 1px ${s.color}40` } : {}),
+                    }}
                   >
                     {/* collapsed row: always visible, click to toggle */}
                     <button
@@ -135,22 +140,36 @@ export default function DevelopTimeline() {
                       onClick={() => setOpen(isOpen ? null : s.n)}
                       aria-expanded={isOpen}
                       aria-controls={`develop-step-${s.n}`}
-                      className="relative flex w-full items-center justify-between gap-4 px-6 py-6 text-left sm:px-8 sm:py-7"
+                      className="relative block w-full px-5 pb-5 pt-5 text-left sm:px-8 sm:pb-7 sm:pt-7"
                     >
-                      <span className="min-w-0">
-                        {/* on phones the arrow sits in the top corner, so the title leaves room for it
-                            and the description below runs the full width of the card */}
-                        <span className="block pr-12 text-[21px] font-bold leading-snug text-navy-900 sm:pr-0 sm:text-[26px]">
-                          Step {String(s.n).padStart(2, '0')}: {s.title}
-                        </span>
-                        <span className="mt-2 block text-[15.5px] leading-relaxed text-slate-600 sm:text-[17px]">{s.desc}</span>
+                      {/* the arrow sits in the top corner, so the title leaves room for it
+                          and the description below runs the full width of the card */}
+                      <span className="block pr-12 text-[12px] font-bold uppercase tracking-[0.14em] sm:pr-16 sm:text-[13px]" style={{ color: s.color }}>
+                        Step {String(s.n).padStart(2, '0')}
                       </span>
+                      <span className="mt-1 block pr-12 text-[21px] font-bold leading-snug text-navy-900 sm:pr-16 sm:text-[26px]">
+                        {s.title}
+                      </span>
+                      <span className="mt-2 block text-[15.5px] leading-relaxed text-slate-600 sm:text-[17px]">{s.desc}</span>
+
+                      <span className="mt-4 flex flex-wrap gap-2">
+                        <span
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-navy-900 xs:text-[13px] sm:text-[14px]"
+                          style={{ background: `color-mix(in srgb, ${s.color} 12%, white)` }}
+                        >
+                          <UserCheck className="h-4 w-4" style={{ color: s.color }} /> {s.who}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[12.5px] font-semibold text-slate-700 xs:text-[13px] sm:text-[14px]">
+                          <Clock className="h-4 w-4 text-slate-500" /> {s.time}
+                        </span>
+                      </span>
+
                       <span
-                        className={`absolute right-4 top-5 grid h-9 w-9 shrink-0 place-items-center rounded-full transition duration-300 sm:static sm:h-11 sm:w-11 ${
-                          isOpen ? 'rotate-180 bg-brand text-white' : 'bg-slate-100 text-slate-500'
+                        className={`absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-xl border transition duration-300 sm:right-6 sm:top-6 sm:h-11 sm:w-11 ${
+                          isOpen ? 'rotate-180 border-transparent bg-brand text-white' : 'border-slate-200 bg-slate-50 text-slate-600'
                         }`}
                       >
-                        <ChevronDown className="h-6 w-6" />
+                        <ChevronDown className="h-5 w-5 sm:h-6 sm:w-6" />
                       </span>
                     </button>
 
