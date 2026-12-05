@@ -370,7 +370,7 @@ export default function AssistantPanel({ onClose }) {
 
         <div className="relative flex items-center justify-between gap-3">
           <div className="flex min-w-0 flex-1 items-center gap-3">
-            <img src="/helpdesk-agent-headset.webp" alt="" aria-hidden="true"
+            <img src="/helpdesk-agent-full.webp" alt="" aria-hidden="true"
               className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-white/60" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[15px] font-medium">My World City Help Desk</p>

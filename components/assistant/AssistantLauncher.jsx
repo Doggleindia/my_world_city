@@ -85,10 +85,10 @@ export default function AssistantLauncher() {
 
         {/* the help-desk agent */}
         <img
-          src="/helpdesk-agent-headset.webp"
+          src="/helpdesk-agent-full.webp"
           alt=""
           aria-hidden="true"
-          className="relative h-full w-full rounded-full object-cover ring-[3px] ring-white"
+          className="relative h-full w-full rounded-full bg-white object-cover ring-[3px] ring-white"
         />
 
         {/* online dot */}
