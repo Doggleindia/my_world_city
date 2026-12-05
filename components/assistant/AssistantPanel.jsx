@@ -198,9 +198,9 @@ export default function AssistantPanel({ onClose }) {
     timers.current.push(setTimeout(resolve, ms))
   }), [])
 
-  // The first question lands 5s after the welcome: a quiet pause, then the
-  // usual short "typing…" (620ms) so the total gap is 5 seconds.
-  const SECOND_MESSAGE_GAP = 5000 - 620
+  // The first question lands 3s after the welcome: a quiet pause, then the
+  // usual short "typing…" (620ms) so the total gap is 3 seconds.
+  const SECOND_MESSAGE_GAP = 3000 - 620
 
   const welcome = useCallback(
     async () => {
